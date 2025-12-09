@@ -158,15 +158,12 @@
       stroke: none,
     ),
     footer: context [
-      // #set text(size: 0.8em,
-      //         features: (onum:1),)
-      // #show raw: set text(size: 0.8em)
       #text(..fonts.raw, size: 0.7em)[#last-updated]
       #h(1fr)
-      #smallcaps[#lower(author)] | #text(..fonts.raw, size: 0.7em)[#resume-url]
+      #smallcaps[#lower(author)]
+      #if resume-url != none [ | #text(..fonts.raw, size: 0.7em)[#resume-url] ]
       #h(1fr)
       #text(..fonts.raw, size: 0.7em)[#counter(page).display("1/1", both: true)]
-
     ],
   )
 
