@@ -111,7 +111,12 @@
   // The main content.
   body,
 ) = {
-  
+  set document(
+    title: [#author • #title],
+    author: author,
+    description: statement,
+    date: datetime.today(),
+  )
 
   let separator = if separator == auto {
     rect(fill: palette.highlight.light.transparentize(20%), height: 5pt)
