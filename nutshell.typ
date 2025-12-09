@@ -35,7 +35,8 @@
   foreground: (
     base: luma(40%),
     light: luma(50%),
-    dark: luma(2%),
+    dark: luma(20%),
+    darker: luma(2%),
   ),
   highlight: (
     base: base-colour,
@@ -133,9 +134,11 @@
   }
 
   set text(..fonts.main)
+  set par(justify: true)
   show raw: set text(..fonts.raw)
   show math.equation: set text(..fonts.math)
 
+  show strong: text.with(fill: palette.foreground.dark)
   set strong(delta: 200)
 
   show "•": text.with(fill: palette.highlight.base)
@@ -244,7 +247,7 @@
   _default-fonts.main.fill = palette.foreground.base
   _default-fonts.title.fill = palette.highlight.base
   _default-fonts.section.fill = palette.highlight.base
-  _default-fonts.subsection.fill = palette.foreground.dark
+  _default-fonts.subsection.fill = palette.foreground.darker
   _default-fonts.subsubsection.fill = palette.highlight.base
 
   let fonts = dict-merge(_default-fonts, fonts)
