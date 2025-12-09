@@ -45,52 +45,59 @@
 )
 
 
-#let _default-fonts(family: "Fira Sans") = (
+#let _default-fonts(
+  body: "Fira Sans",
+  headline: "Fira Sans",
+  math: "Fira Math",
+  code: "Fira Code",
+  base-size: 11pt,
+) = (
   main: (
-    font: family,
-    size: 11pt,
+    font: body,
+    size: base-size,
     fill: black,
     features: (onum: 1),
     weight: 400,
   ),
   section: (
     size: 1.05em,
-    font: family,
+    font: headline,
     features: (smcp: 1, c2sc: 1, onum: 1),
     weight: 400,
   ),
   subsection: (
     size: 1em,
-    font: family,
+    font: headline,
     features: (smcp: 1, c2sc: 1),
     weight: 400,
   ),
   subsubsection: (
     size: 0.8em,
-    font: family,
+    font: headline,
     features: (smcp: 1, c2sc: 1),
     weight: 300,
   ),
   title: (
-    font: family,
+    font: headline,
     size: 2em,
     fill: black,
     weight: 500,
   ),
   raw: (
-    font: "Fira Code",
+    font: code,
     size: 1em,
     features: (onum: 1),
     fill: luma(30%),
     weight: 400,
   ),
-  math: (font: "Fira Math"),
+  math: (font: math),
 )
 
 #let _default-layout = (
-  date-width: 2cm, 
-  margin-left: 33.5mm, 
-  bleed: 6mm)
+  date-width: 2cm,
+  margin-left: 33.5mm,
+  bleed: 6mm,
+)
 
 
 #let nutshell(
