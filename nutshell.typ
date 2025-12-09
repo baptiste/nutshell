@@ -132,27 +132,11 @@
     separator
   }
 
-  let highlight = palette.highlight.base
-
   set text(..fonts.main)
   show raw: set text(..fonts.raw)
   show math.equation: set text(..fonts.math)
 
   set strong(delta: 200)
-
-  let (pagewidth, pageheight, bleed) = (297mm, 420mm, layout.bleed)
-  let margin-body-left = layout.margin-left
-
-
-  let info(body, tracking: 0pt, fill: palette.foreground.base, weight: 200) = {
-    set text(
-      tracking: tracking,
-      weight: weight,
-      fill: palette.foreground.base,
-      ..fonts.raw,
-    )
-    raw(body)
-  }
 
   show "•": text.with(fill: palette.highlight.base)
 
