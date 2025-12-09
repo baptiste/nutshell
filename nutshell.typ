@@ -35,7 +35,8 @@
   foreground: (
     base: luma(40%),
     light: luma(50%),
-    dark: luma(2%),
+    dark: luma(20%),
+    darker: luma(2%),
   ),
   highlight: (
     base: base-colour,
@@ -45,56 +46,64 @@
 )
 
 
-#let _default-fonts(family: "Fira Sans") = (
+#let _default-fonts(
+  body: "Fira Sans",
+  headline: "Fira Sans",
+  math: "Fira Math",
+  code: "Fira Code",
+  base-size: 11pt,
+) = (
   main: (
-    font: family,
-    size: 11pt,
+    font: body,
+    size: base-size,
     fill: black,
     features: (onum: 1),
     weight: 400,
   ),
   section: (
     size: 1.05em,
-    font: family,
+    font: headline,
     features: (smcp: 1, c2sc: 1, onum: 1),
     weight: 400,
   ),
   subsection: (
     size: 1em,
-    font: family,
+    font: headline,
     features: (smcp: 1, c2sc: 1),
     weight: 400,
   ),
   subsubsection: (
     size: 0.8em,
-    font: family,
+    font: headline,
     features: (smcp: 1, c2sc: 1),
     weight: 300,
   ),
   title: (
-    font: family,
+    font: headline,
     size: 2em,
     fill: black,
     weight: 500,
   ),
   raw: (
-    font: "Fira Code",
+    font: code,
     size: 1em,
     features: (onum: 1),
     fill: luma(30%),
     weight: 400,
   ),
-  math: (font: "Fira Math"),
+  math: (font: math),
 )
 
 #let _default-layout = (
-  date-width: 2cm, 
-  margin-left: 33.5mm, 
-  bleed: 6mm)
+  date-width: 2cm,
+  margin-left: 33.5mm,
+  bleed: 6mm,
+)
 
 
 #let nutshell(
   title: none,
+  keywords: (),
   author: none,
   alsoknown: none,
   nationality: none,
@@ -111,7 +120,12 @@
   // The main content.
   body,
 ) = {
-  
+  set document(
+    title: [#author • #title],
+    author: author,
+    description: statement,
+    date: datetime.today(),
+  )
 
   let separator = if separator == auto {
     rect(fill: palette.highlight.light.transparentize(20%), height: 5pt)
@@ -119,27 +133,13 @@
     separator
   }
 
-  let highlight = palette.highlight.base
-
   set text(..fonts.main)
+  set par(justify: true)
   show raw: set text(..fonts.raw)
   show math.equation: set text(..fonts.math)
 
+  show strong: text.with(fill: palette.foreground.dark)
   set strong(delta: 200)
-
-  let (pagewidth, pageheight, bleed) = (297mm, 420mm, layout.bleed)
-  let margin-body-left = layout.margin-left
-
-
-  let info(body, tracking: 0pt, fill: palette.foreground.base, weight: 200) = {
-    set text(
-      tracking: tracking,
-      weight: weight,
-      fill: palette.foreground.base,
-      ..fonts.raw,
-    )
-    raw(body)
-  }
 
   show "•": text.with(fill: palette.highlight.base)
 
@@ -158,15 +158,12 @@
       stroke: none,
     ),
     footer: context [
-      // #set text(size: 0.8em,
-      //         features: (onum:1),)
-      // #show raw: set text(size: 0.8em)
       #text(..fonts.raw, size: 0.7em)[#last-updated]
       #h(1fr)
-      #smallcaps[#lower(author)] | #text(..fonts.raw, size: 0.7em)[#resume-url]
+      #smallcaps[#lower(author)]
+      #if resume-url != none [ | #text(..fonts.raw, size: 0.7em)[#resume-url] ]
       #h(1fr)
       #text(..fonts.raw, size: 0.7em)[#counter(page).display("1/1", both: true)]
-
     ],
   )
 
@@ -177,9 +174,10 @@
     align(left)[
       #text(..fonts.title)[#author]
       #v(1.5em, weak: true)
-      #title  \
+      #title \
+      #keywords.join("\u{00a0}• ") \
       #nationality \
-      #age 
+      #age
     ],
     align(right)[
       #grid(
@@ -249,7 +247,7 @@
   _default-fonts.main.fill = palette.foreground.base
   _default-fonts.title.fill = palette.highlight.base
   _default-fonts.section.fill = palette.highlight.base
-  _default-fonts.subsection.fill = palette.foreground.dark
+  _default-fonts.subsection.fill = palette.foreground.darker
   _default-fonts.subsubsection.fill = palette.highlight.base
 
   let fonts = dict-merge(_default-fonts, fonts)
