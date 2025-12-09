@@ -102,6 +102,7 @@
 
 #let nutshell(
   title: none,
+  keywords: (),
   author: none,
   alsoknown: none,
   nationality: none,
@@ -186,9 +187,10 @@
     align(left)[
       #text(..fonts.title)[#author]
       #v(1.5em, weak: true)
-      #title  \
+      #title \
+      #keywords.join("\u{00a0}• ") \
       #nationality \
-      #age 
+      #age
     ],
     align(right)[
       #grid(
